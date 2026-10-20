@@ -1,11 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parse, matchKey, isValid, digits } from '../dist/normaliser.js';
-import { isMobile, operatorName } from '../dist/operateur.js';
+import { parse, matchKey, isValid, digits, isMobile, operatorName } from '../dist/index.js';
 
 test('accepte toutes les écritures d\'un même numéro', () => {
-  const attendu = '0757223637';
-  for (const ecriture of [
+  const expected = '0757223637';
+  for (const input of [
     '0757223637',
     '07 57 22 36 37',
     '07-57-22-36-37',
@@ -15,9 +14,9 @@ test('accepte toutes les écritures d\'un même numéro', () => {
     '00225 0757223637',
     '(07) 57 22 36 37',
   ]) {
-    const r = parse(ecriture);
-    assert.equal(r.valid, true, `refusé : ${ecriture}`);
-    assert.equal(r.national, attendu, `mal normalisé : ${ecriture}`);
+    const r = parse(input);
+    assert.equal(r.valid, true, `refusé : ${input}`);
+    assert.equal(r.national, expected, `mal normalisé : ${input}`);
     assert.equal(r.international, '+2250757223637');
   }
 });
@@ -56,10 +55,10 @@ test('avec l\'opérateur, l\'ancien numéro est converti', () => {
 
 test('la clé rapproche les deux époques du même numéro', () => {
   // le cas réel : un carnet WhatsApp d'avant 2021 et une base scrapée aujourd'hui
-  const ancien = matchKey('22557223637');      // +225 5722 3637, ancien format
-  const nouveau = matchKey('+225 07 57 22 36 37');
-  assert.equal(ancien, nouveau, 'les deux écritures devraient se rejoindre');
-  assert.equal(ancien, '57223637');
+  const legacy = matchKey('22557223637');      // +225 5722 3637, ancien format
+  const current = matchKey('+225 07 57 22 36 37');
+  assert.equal(legacy, current, 'les deux écritures devraient se rejoindre');
+  assert.equal(legacy, '57223637');
 });
 
 test('la clé écarte ce qui n\'est pas un numéro', () => {

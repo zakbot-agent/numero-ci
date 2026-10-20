@@ -1,6 +1,6 @@
 import { LEGACY_TO_OPERATOR, LEGACY_LANDLINE_RANGES, COUNTRY_CODE, LENGTH_LEGACY, PREFIXES } from './plan.js';
 import type { Operator, LineType } from './plan.js';
-import { digits } from './normaliser.js';
+import { digits } from './normalize.js';
 
 export interface LineInfo {
   operator: Operator | null;

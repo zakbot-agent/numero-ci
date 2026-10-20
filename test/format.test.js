@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { format, whatsappLink } from '../dist/formater.js';
+import { format, whatsappLink } from '../dist/index.js';
 
 test('format national : cinq groupes de deux chiffres', () => {
   assert.equal(format('+2250757223637'), '07 57 22 36 37');

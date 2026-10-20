@@ -1,4 +1,4 @@
-import { parse } from './normaliser.js';
+import { parse } from './normalize.js';
 import type { Operator } from './plan.js';
 
 /**

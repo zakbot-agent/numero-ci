@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { operator, operatorName, isMobile } from '../dist/operateur.js';
+import { operator, operatorName, isMobile } from '../dist/index.js';
 
 test('reconnaît l\'opérateur au préfixe du nouveau format', () => {
   assert.equal(operatorName('0157223637'), 'moov');

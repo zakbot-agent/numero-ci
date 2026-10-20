@@ -74,11 +74,11 @@ export function parse(
     // Côte d'Ivoire Télécom, devenu Orange : il prend « 27 ». On le traite avant
     // les mobiles, car la tranche « 21 » existe des deux côtés du plan.
     if (!operator && LEGACY_LANDLINE_RANGES.includes(n.slice(0, 2))) {
-      const nationalFixe = '27' + n;
+      const landlineNational = '27' + n;
       return {
         valid: true,
-        national: nationalFixe,
-        international: `+${COUNTRY_CODE}${nationalFixe}`,
+        national: landlineNational,
+        international: `+${COUNTRY_CODE}${landlineNational}`,
         matchKey: n,
         legacyFormat: true,
       };

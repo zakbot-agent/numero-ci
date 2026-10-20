@@ -80,8 +80,8 @@ export const LEGACY_PREFIXES_MTN = LEGACY_PREFIXES.mtn;
 
 /** Préfixe ancien → opérateur, construit une fois. */
 export const LEGACY_TO_OPERATOR: Record<string, Operator> = Object.fromEntries(
-  Object.entries(LEGACY_PREFIXES).flatMap(([op, liste]) =>
-    liste.map(p => [p, op as Operator]),
+  Object.entries(LEGACY_PREFIXES).flatMap(([op, prefixes]) =>
+    prefixes.map(p => [p, op as Operator]),
   ),
 );
 

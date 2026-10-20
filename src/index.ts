@@ -11,11 +11,11 @@
 export { COUNTRY_CODE, PREFIXES, LEGACY_PREFIXES, LEGACY_PREFIXES_MTN, LEGACY_LANDLINE_RANGES, LEGACY_TO_OPERATOR, LENGTH_CURRENT, LENGTH_LEGACY } from './plan.js';
 export type { Operator, LineType } from './plan.js';
 
-export { parse, isValid, matchKey, digits } from './normaliser.js';
-export type { ParsedNumber } from './normaliser.js';
+export { parse, isValid, matchKey, digits } from './normalize.js';
+export type { ParsedNumber } from './normalize.js';
 
-export { operator, operatorName, isMobile } from './operateur.js';
-export type { LineInfo } from './operateur.js';
+export { operator, operatorName, isMobile } from './operator.js';
+export type { LineInfo } from './operator.js';
 
-export { format, whatsappLink } from './formater.js';
-export type { Format } from './formater.js';
+export { format, whatsappLink } from './format.js';
+export type { Format } from './format.js';

@@ -134,7 +134,9 @@ utile qu'on puisse faire ici.
 npm test
 ```
 
-28 tests, aucune dépendance.
+28 tests, aucune dépendance. `npm test` refuse aussi un nom de fichier ou de
+variable en français (`npm run check:english`) : le code s'écrit en anglais,
+la documentation en français.
 
 ## In English
 

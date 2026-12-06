@@ -1,0 +1,29 @@
+# Publie sur npm quand un tag vX.Y.Z est poussé, sans jeton :
+# npm reconnaît ce workflow par OIDC (trusted publishing) et signe la
+# provenance. Le lien se déclare une fois sur npmjs.com (voir README).
+name: Publish
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      # Le trusted publishing exige npm >= 11.5.1.
+      - run: npm install -g npm@^11.5.1
+      - run: npm ci
+      - run: npm test
+      - name: Le tag correspond à la version du paquet
+        run: node tools/check-tag-version.mjs "$GITHUB_REF_NAME"
+      - run: npm publish

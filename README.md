@@ -138,6 +138,19 @@ npm test
 variable en français (`npm run check:english`) : le code s'écrit en anglais,
 la documentation en français.
 
+## Publier une version
+
+Aucun jeton : GitHub Actions publie par
+[trusted publishing](https://docs.npmjs.com/trusted-publishers), avec provenance.
+
+```bash
+npm version patch      # met à jour package.json et crée le tag v0.3.2
+git push --follow-tags
+```
+
+Le workflow `publish.yml` lance les tests, refuse un tag qui ne correspond pas à
+la version, puis publie.
+
 ## In English
 
 Ivorian phone numbers. Solves three local problems that general-purpose libraries
